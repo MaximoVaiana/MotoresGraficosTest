@@ -362,8 +362,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d3f057f36b8b424f8067e7c0a557220, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReciveDamage
-  health: 50
-  maxHealth: 50
+  health: 30
+  maxHealth: 30
   healthText: {fileID: 5123313092801728607}
   healthBar: {fileID: 6335138899251196432}
   enemyNavigation: {fileID: 0}
@@ -382,10 +382,13 @@ MonoBehaviour:
   agent: {fileID: 0}
   target: {fileID: 0}
   enemyAnimator: {fileID: 0}
+  doorL: {fileID: 0}
+  doorR: {fileID: 0}
   isDead: 0
   enemyHealth: {fileID: 1586533835051560316}
   isBoss: 0
   enemy: {fileID: 3065002530083144247}
+  doorOpening: {fileID: 0}
 --- !u!136 &567840114563457005
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -419,7 +422,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 5
+  m_Speed: 3
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120

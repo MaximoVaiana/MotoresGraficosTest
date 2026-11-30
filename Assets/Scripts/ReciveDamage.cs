@@ -4,8 +4,8 @@ using UnityEngine.UI;
 
 public class ReciveDamage : MonoBehaviour
 {
-    public int health = 50;
-    public int maxHealth = 50;
+    public int health = 30;
+    public int maxHealth = 30;
     public TextMeshProUGUI healthText;
     public Image healthBar; 
     public EnemyNavigation enemyNavigation;
@@ -32,8 +32,17 @@ public class ReciveDamage : MonoBehaviour
         if (collision.gameObject.CompareTag("Projectile"))
         {
             Destroy(collision.gameObject);
+            health -= 10;
 
-            health = health - 10;
+            Vector3 direccion = (transform.position - collision.transform.position).normalized;
+            StartCoroutine(enemyNavigation.Knockback(direccion));
+        }
+
+        if (collision.gameObject.CompareTag("Projectile2"))
+        {
+            Destroy(collision.gameObject);
+            health -= 50;
+
         }
     }
 }

@@ -9,6 +9,7 @@ TagManager:
   - Projectile
   - Spawner
   - Box
+  - Projectile2
   layers:
   - Default
   - TransparentFX

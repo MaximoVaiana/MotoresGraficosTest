@@ -90,4 +90,25 @@ public class EnemyNavigation : MonoBehaviour
         yield return new WaitForSeconds(7);
         Destroy(enemy);
     }
+
+    public IEnumerator Knockback(Vector3 direccion)
+    {
+        if (isDead) yield break;
+
+        float duracion = 0.2f;
+        float fuerza = 40f;
+        float tiempo = 0f;
+
+        direccion.y = 0;
+        direccion.Normalize();
+
+        while (tiempo < duracion && !isDead)
+        {
+            agent.Move(direccion * fuerza * Time.deltaTime);
+
+            tiempo += Time.deltaTime;
+
+            yield return null;
+        }
+    }
 }

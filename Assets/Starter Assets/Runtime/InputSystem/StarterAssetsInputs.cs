@@ -27,9 +27,10 @@ namespace StarterAssets
 
 		[Header("Shooting settings")]
 		public GameObject projectilePrefab;
-		public Transform projectileSpawnPoint;
+        public GameObject projectile2Prefab;
+        public Transform projectileSpawnPoint;
 		public float projectileForce = 20;
-		public float cooldown;
+		public float cooldown = 0.5f;
 		public bool cooldownDone = true;
 		public bool powerUp = false;
 		public float powerUpTime = 20;
@@ -37,6 +38,9 @@ namespace StarterAssets
         public float tiempoTotal = 0f;
         public float tiempoRestante = 0;
 		public AudioSource ProjectileSound;
+		public int Charges;
+
+
 
 #if ENABLE_INPUT_SYSTEM
         public void OnMove(InputValue value)
@@ -67,10 +71,15 @@ namespace StarterAssets
 		{
 			Shoot();
 		}
+
+        public void OnShoot2(InputValue value)
+        {
+            Shoot2();
+        }
 #endif
 
 
-		public void MoveInput(Vector2 newMoveDirection)
+        public void MoveInput(Vector2 newMoveDirection)
 		{
 			move = newMoveDirection;
 		} 
@@ -110,13 +119,28 @@ namespace StarterAssets
 				cooldownDone = false;
                 StartCoroutine(ShootCooldown());
 
-                Destroy(newProjectile, 5f);
+                Destroy(newProjectile, 3f);
             }
 		}
 
+		private void Shoot2()
+		{
+			if (Charges > 0)
+			{
+				Charges--;
+                GameObject newProjectile = Instantiate(projectile2Prefab, projectileSpawnPoint.position, transform.rotation);
+                newProjectile.GetComponent<Rigidbody>().AddForce(projectileSpawnPoint.up * projectileForce, ForceMode.Impulse);
+                ProjectileSound.Play();
+                cooldownDone = false;
+                StartCoroutine(ShootCooldown());
+
+                Destroy(newProjectile, 3f);
+            }
+        }
+
         IEnumerator ShootCooldown()
         {
-            yield return new WaitForSeconds(cooldown);
+            yield return new WaitForSeconds(0.5f);
 
 			cooldownDone=true;
         }
