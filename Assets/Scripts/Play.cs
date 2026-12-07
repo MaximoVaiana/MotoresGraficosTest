@@ -21,4 +21,14 @@ public class Play : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         SceneManager.LoadScene(1);
     }
+
+    public void Tutorial()
+    {
+        SceneManager.LoadScene(2);
+    }
+
+    public void Consejos()
+    {
+        SceneManager.LoadScene(3);
+    }
 }

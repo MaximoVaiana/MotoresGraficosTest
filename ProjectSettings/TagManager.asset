@@ -10,6 +10,10 @@ TagManager:
   - Spawner
   - Box
   - Projectile2
+  - Key
+  - KeyDetector
+  - Enemy2Detector
+  - Enemy3Detector
   layers:
   - Default
   - TransparentFX

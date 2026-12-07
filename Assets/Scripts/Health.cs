@@ -15,9 +15,12 @@ public class Health : MonoBehaviour
     public float damageCooldown;
     public bool damageCooldownDone = true;
     public TextMeshProUGUI healthPoints;
+    public TextMeshProUGUI ammo;
     public GameObject gameOver;
     public FirstPersonController firstPersonController;
     public AudioSource music;
+    public StarterAssetsInputs starterAssetsInputs;
+    public int specialAmmo = 0;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -35,6 +38,7 @@ public class Health : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        specialAmmo = starterAssetsInputs.Charges;
         if (health <= 0)
         {
             Time.timeScale = 0f;
@@ -50,6 +54,8 @@ public class Health : MonoBehaviour
         }
 
         healthPoints.text = ("HP: " + health);
+        ammo.text = ("Municion: " + specialAmmo);
+
     }
 
     private void OnCollisionEnter(Collision collision)

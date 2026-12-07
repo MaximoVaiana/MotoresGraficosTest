@@ -165,25 +165,7 @@ namespace StarterAssets
 
         private void Update()
         {
-            if (powerUp)
-			{
-				cooldown = 0.01f;
-			}
-			else
-			{
-				cooldown = 0.15f;
-			}
 
-            if (tiempoRestante > 0)
-            {
-                tiempoRestante -= Time.deltaTime;
-                timerBar.fillAmount = tiempoRestante / tiempoTotal;
-            }
-            else
-            {
-                tiempoRestante = 0;
-                timerBar.fillAmount = 0;
-            }
         }
     }
 	

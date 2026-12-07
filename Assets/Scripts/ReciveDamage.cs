@@ -44,5 +44,10 @@ public class ReciveDamage : MonoBehaviour
             health -= 50;
 
         }
+
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            enemyNavigation.Die();
+        }
     }
 }
