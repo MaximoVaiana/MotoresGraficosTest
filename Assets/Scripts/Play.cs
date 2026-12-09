@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class Play : MonoBehaviour
 {
+    public Partidasjugadas partidasjugadas;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -17,9 +18,9 @@ public class Play : MonoBehaviour
     
     public void Jugar()
     {
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
+
         SceneManager.LoadScene(1);
+        PlayerPrefs.SetInt("Partidas", PlayerPrefs.GetInt("Partidas") + 1);
     }
 
     public void Tutorial()

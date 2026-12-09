@@ -382,13 +382,10 @@ MonoBehaviour:
   agent: {fileID: 0}
   target: {fileID: 0}
   enemyAnimator: {fileID: 0}
-  doorL: {fileID: 0}
-  doorR: {fileID: 0}
   isDead: 0
   enemyHealth: {fileID: 1586533835051560316}
   isBoss: 0
   enemy: {fileID: 3065002530083144247}
-  doorOpening: {fileID: 0}
 --- !u!136 &567840114563457005
 CapsuleCollider:
   m_ObjectHideFlags: 0

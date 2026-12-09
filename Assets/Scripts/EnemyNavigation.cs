@@ -20,7 +20,7 @@ public class EnemyNavigation : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         target = GameObject.FindGameObjectWithTag("Player").transform;
-        InvokeRepeating("UpdateTarget",2f, 0.2f);
+        InvokeRepeating("UpdateTarget",1f, 0.2f);
         enemyAnimator = GetComponentInChildren<Animator>();
     }
 
@@ -50,7 +50,7 @@ public class EnemyNavigation : MonoBehaviour
     }
     IEnumerator EnemyDespawn()
     {
-        yield return new WaitForSeconds(5);
+        yield return new WaitForSeconds(4);
         Destroy(enemy);
     }
 

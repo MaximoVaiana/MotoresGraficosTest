@@ -6,6 +6,7 @@ public class Win : MonoBehaviour
 {
     public GameObject win;
     public FirstPersonController firstPersonController;
+    public Timer Timer;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -24,7 +25,9 @@ public class Win : MonoBehaviour
         {
             Time.timeScale = 0f;
             firstPersonController.enabled = false;
+            Timer.TiempoFinal();
             win.SetActive(true);
+            PlayerPrefs.SetInt("Victorias", PlayerPrefs.GetInt("Victorias") + 1);
 
             Cursor.visible = true;
             Cursor.lockState = CursorLockMode.None;

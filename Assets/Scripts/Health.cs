@@ -21,6 +21,7 @@ public class Health : MonoBehaviour
     public AudioSource music;
     public StarterAssetsInputs starterAssetsInputs;
     public int specialAmmo = 0;
+    public AudioSource hit;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -39,6 +40,7 @@ public class Health : MonoBehaviour
     void Update()
     {
         specialAmmo = starterAssetsInputs.Charges;
+
         if (health <= 0)
         {
             Time.timeScale = 0f;
@@ -64,6 +66,7 @@ public class Health : MonoBehaviour
         {
             health--;
             damageCooldownDone = false;
+            hit.Play();
             StartCoroutine(CooldownDamage());
         }
 
@@ -78,9 +81,8 @@ public class Health : MonoBehaviour
     {
         Time.timeScale = 1f;
 
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
 
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(1);
+        PlayerPrefs.SetInt("Partidas", PlayerPrefs.GetInt("Partidas") + 1);
     }
 }

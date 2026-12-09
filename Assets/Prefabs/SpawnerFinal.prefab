@@ -50,7 +50,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7350060143225971499}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -128,11 +128,11 @@ MonoBehaviour:
   spawnPrefab: {fileID: 3065002530083144247, guid: ca01d8b6e97dded419b26206f93145aa, type: 3}
   spawnPrefab2: {fileID: 3065002530083144247, guid: 9a210c3b4c676d6488b28ce8e54aaf9c, type: 3}
   spawnPrefab3: {fileID: 3065002530083144247, guid: 2962b0512fc2cc54784458fd1eb64073, type: 3}
-  Enemy2: 1
-  Enemy3: 1
+  Enemy2: 0
+  Enemy3: 0
   spawnPosition: {x: 0, y: 0, z: 0}
-  tiempoMinimo: 5
-  tiempoMaximo: 20
+  tiempoMinimo: 8
+  tiempoMaximo: 25
   player: {fileID: 0}
   distanceMin: 10
   distanceMax: 20
